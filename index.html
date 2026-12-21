@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deal India - Electrical Services in Noida</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { background-color: #111; display: flex; justify-content: center; min-height: 100vh; }
+    .mobile-frame { width: 100%; max-width: 480px; background-color: #fff; min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 25px rgba(0,0,0,0.5); }
+
+    /* Top Header */
+    .top-header { background: #181818; padding: 14px 16px 26px; color: #fff; position: sticky; top: 0; z-index: 20; }
+    .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand { font-size: 18px; font-weight: 800; color: #ffcc00; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
+    .brand span { color: #fff; }
+    .loc-pill { background: #2a2a2a; color: #ddd; font-size: 11px; padding: 4px 10px; border-radius: 12px; border: 1px solid #3a3a3a; }
+    .search-box { background: #2c2c2c; border-radius: 20px; padding: 10px 14px; width: 100%; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #3d3d3d; }
+    .search-box input { background: transparent; border: none; outline: none; color: #fff; width: 100%; font-size: 14px; }
+    .search-box input::placeholder { color: #999; }
+
+    /* Main Sheet */
+    .sheet { background: #fff; border-radius: 22px 22px 0 0; margin-top: -14px; padding: 18px 14px 30px; position: relative; z-index: 25; }
+    .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .main-title { font-size: 19px; font-weight: 700; color: #1a1a1a; }
+    .my-book-btn { background: #fff4cc; color: #7a5800; border: 1px solid #f0d478; padding: 6px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .sub-title { font-size: 12px; color: #666; margin-bottom: 12px; }
+
+    /* Category Filter Pills */
+    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 14px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { background: #f3f3f3; color: #444; border: 1px solid #e2e2e2; padding: 7px 13px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: 0.2s; }
+    .tab.active { background: #181818; color: #ffcc00; border-color: #181818; }
+
+    /* Category Section */
+    .category-block { margin-top: 16px; }
+    .category-title { font-size: 15px; font-weight: 700; color: #2b2b2b; margin-bottom: 10px; border-left: 4px solid #ffcc00; padding-left: 8px; }
+
+    /* 4-Column Grid like Screenshot */
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
+    .card { text-align: center; cursor: pointer; transition: transform 0.15s; }
+    .card:active { transform: scale(0.96); }
+    .card-img-box { background: #f5f5f5; border-radius: 14px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 4px; border: 1px solid #eee; }
+    .icon { font-size: 30px; margin-bottom: 8px; }
+    .time-badge { position: absolute; bottom: 5px; background: #fff; color: #138a5b; font-size: 9.5px; font-weight: 700; padding: 2px 5px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
+    .deal-badge { position: absolute; top: 5px; right: 5px; background: #ffcc00; color: #111; font-size: 8.5px; font-weight: 800; padding: 2px 4px; border-radius: 5px; }
+    .card-name { font-size: 11.5px; color: #222; margin-top: 6px; line-height: 1.25; font-weight: 600; height: 29px; overflow: hidden; }
+    .card-price { font-size: 11px; color: #111; font-weight: 800; margin-top: 2px; }
+    .card-price del { color: #999; font-weight: 400; font-size: 9.5px; margin-left: 3px; }
+
+    .no-result { text-align: center; padding: 30px 10px; color: #777; font-size: 14px; display: none; }
+
+    /* Bottom Fixed Bar */
+    .bottom-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e5e5e5; display: flex; padding: 8px 12px; gap: 8px; z-index: 30; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); }
+    .bottom-btn { flex: 1; padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; border: none; }
+    .btn-call { background: #181818; color: #fff; }
+    .btn-wa { background: #25D366; color: #fff; }
+    .btn-emg { background: #e63946; color: #fff; }
+
+    /* Floating Emergency Button */
+    .float-emg { position: fixed; bottom: 76px; right: calc(50% - 228px); background: #e63946; color: #fff; border: none; border-radius: 30px; padding: 10px 14px; font-size: 12px; font-weight: 800; box-shadow: 0 4px 14px rgba(230,57,70,0.45); cursor: pointer; z-index: 29; display: flex; align-items: center; gap: 5px; animation: pulse 1.8s infinite; }
+    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
+    @media (max-width: 480px) { .float-emg { right: 14px; } }
+
+    /* Modal */
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
+    .modal-overlay.open { display: flex; }
+    .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 22px 22px 0 0; padding: 20px 16px 24px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.25s ease; }
+    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .modal-title { font-size: 17px; font-weight: 800; color: #111; }
+    .close-x { background: #f0f0f0; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer; }
+    .selected-service-box { background: #fff9e6; border: 1px solid #f5d57a; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .selected-service-box strong { font-size: 14px; color: #222; }
+    .selected-service-box span { font-size: 14px; font-weight: 800; color: #138a5b; }
+
+    .form-group { margin-bottom: 12px; }
+    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #444; margin-bottom: 5px; }
+    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; outline: none; background: #fafafa; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #181818; background: #fff; }
+    .submit-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .call-alt-btn { width: 100%; background: #181818; color: #fff; border: none; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; text-decoration: none; display: block; text-align: center; }
+
+    /* Bookings list */
+    .booking-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
+    .booking-item h4 { font-size: 14px; color: #111; margin-bottom: 3px; }
+    .booking-item p { font-size: 12px; color: #555; line-height: 1.4; }
+    .booking-status { display: inline-block; background: #e6f7ee; color: #138a5b; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; margin-top: 6px; }
+
+    /* Toast */
+    .toast { position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%); background: #181818; color: #ffcc00; padding: 9px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 200; display: none; white-space: nowrap; }
+  </style>
+</head>
+<body>
+
+<div class="mobile-frame">
+  <!-- Top Header -->
+  <div class="top-header">
+    <div class="brand-row">
+      <div class="brand">⚡ DEAL <span>INDIA</span></div>
+      <div class="loc-pill">📍 Noida & Nearby</div>
+    </div>
+    <div class="search-box">
+      <span>🔍</span>
+      <input type="text" id="searchInput" placeholder="Search electrical service in Noida...">
+    </div>
+  </div>
+
+  <!-- White Sheet -->
+  <div class="sheet">
+    <div class="sheet-header">
+      <div class="main-title">All Electrical Services</div>
+      <button class="my-book-btn" onclick="openBookingsModal()">📋 My Bookings</button>
+    </div>
+    <div class="sub-title">Verified Electricians • Doorstep Service in Noida • Best Deals</div>
+
+    <!-- Category Tabs -->
+    <div class="tabs" id="categoryTabs"></div>
+
+    <!-- Services Container -->
+    <div id="servicesContainer"></div>
+    <div class="no-result" id="noResult">😕 कोई सर्विस नहीं मिली। दूसरा कीवर्ड आज़माएँ या Call करें।</div>
+  </div>
+</div>
+
+<!-- Floating Emergency Button -->
+<button class="float-emg" onclick="openBookingModal('Emergency Electrician Visit', '15 mins', 199, 399)">
+  🚨 Emergency Electrician
+</button>
+
+<!-- Bottom Bar -->
+<div class="bottom-bar">
+  <a href="tel:6206819452" class="bottom-btn btn-call">📞 Call Now</a>
+  <a href="https://wa.me/916206819452?text=नमस्ते%20Deal%20India%20Noida%2C%20मुझे%20Electrician%20की%20ज़रूरत%20है" target="_blank" class="bottom-btn btn-wa">💬 WhatsApp</a>
+</div>
+
+<!-- Booking Modal -->
+<div class="modal-overlay" id="bookingModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">⚡ Book Electrical Service</div>
+      <button class="close-x" onclick="closeModal('bookingModal')">✕</button>
+    </div>
+
+    <div class="selected-service-box">
+      <div>
+        <strong id="modalServiceName">Service</strong>
+        <div style="font-size:11px;color:#666;" id="modalServiceTime">45 mins</div>
+      </div>
+      <span id="modalServicePrice">₹149</span>
+    </div>
+
+    <form id="bookingForm" onsubmit="submitBooking(event)">
+      <div class="form-group">
+        <label>आपका नाम *</label>
+        <input type="text" id="custName" required placeholder="जैसे: राहुल शर्मा">
+      </div>
+      <div class="form-group">
+        <label>मोबाइल नंबर (10 अंक) *</label>
+        <input type="tel" id="custPhone" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210">
+      </div>
+      <div class="form-group">
+        <label>Noida में पता / Sector *</label>
+        <input type="text" id="custAddress" required placeholder="जैसे: Sector 62, Noida, Flat/House No.">
+      </div>
+      <div class="form-group">
+        <label>समय (Slot) चुनें *</label>
+        <select id="custSlot" required>
+          <option value="आज - जल्द से जल्द (Emergency)">आज - जल्द से जल्द (Emergency)</option>
+          <option value="आज - दोपहर (12 PM - 4 PM)">आज - दोपहर (12 PM - 4 PM)</option>
+          <option value="आज - शाम (4 PM - 8 PM)">आज - शाम (4 PM - 8 PM)</option>
+          <option value="कल - सुबह (9 AM - 12 PM)">कल - सुबह (9 AM - 12 PM)</option>
+          <option value="कल - शाम (4 PM - 8 PM)">कल - शाम (4 PM - 8 PM)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>समस्या / नोट (ऑप्शनल)</label>
+        <textarea id="custNote" rows="2" placeholder="जैसे: पंखा नहीं चल रहा, शॉर्ट सर्किट है..."></textarea>
+      </div>
+
+      <button type="submit" class="submit-btn">💬 Confirm & Book on WhatsApp</button>
+      <a href="tel:6206819452" class="call-alt-btn">📞 या सीधे कॉल करें: 6206819452</a>
+    </form>
+  </div>
+</div>
+
+<!-- My Bookings Modal -->
+<div class="modal-overlay" id="bookingsModal">
+  <div class="modal">
+    <div class="modal-head">
+      <div class="modal-title">📋 My Bookings</div>
+      <button class="close-x" onclick="closeModal('bookingsModal')">✕</button>
+    </div>
+    <div id="bookingsList"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Booking सेव हो गई! WhatsApp खुल रहा है...</div>
+
+<script>
+  const WHATSAPP_NUMBER = "916206819452"; // Deal India Noida (6206819452)
+  const CALL_NUMBER = "6206819452";
+
+  const CATEGORIES = [
+    "All",
+    "Wiring",
+    "Repair",
+    "Fan & Motor",
+    "Lighting",
+    "AC & Geyser",
+    "Commercial",
+    "Emergency"
+  ];
+
+  const SERVICES = [
+    // 1. Wiring & Installation
+    { title: "House Wiring / Rewiring", cat: "Wiring", time: "60 mins", price: 999, oldPrice: 1799, icon: "🏠", group: "Wiring & Installation" },
+    { title: "Switchboard & Socket", cat: "Wiring", time: "45 mins", price: 199, oldPrice: 349, icon: "🔌", group: "Wiring & Installation" },
+    { title: "MCB / Fuse Box Fitting", cat: "Wiring", time: "30 mins", price: 249, oldPrice: 449, icon: "⚡", group: "Wiring & Installation" },
+    { title: "Inverter & Stabilizer Wiring", cat: "Wiring", time: "40 mins", price: 349, oldPrice: 599, icon: "🔋", group: "Wiring & Installation" },
+    { title: "Fan / Light Point New", cat: "Wiring", time: "35 mins", price: 149, oldPrice: 299, icon: "💡", group: "Wiring & Installation" },
+
+    // 2. Repair & Fault Fixing
+    { title: "Short Circuit Repair", cat: "Repair", time: "30 mins", price: 199, oldPrice: 399, icon: "⚡", group: "Repair & Fault Fixing" },
+    { title: "Switch / Socket Repair", cat: "Repair", time: "25 mins", price: 99, oldPrice: 199, icon: "🔘", group: "Repair & Fault Fixing" },
+    { title: "MCB Tripping Fix", cat: "Repair", time: "30 mins", price: 199, oldPrice: 349, icon: "🛑", group: "Repair & Fault Fixing" },
+    { title: "Wire Cut / Earthing Fault", cat: "Repair", time: "45 mins", price: 299, oldPrice: 499, icon: "🛠️", group: "Repair & Fault Fixing" },
+    { title: "Doorbell Repair", cat: "Repair", time: "20 mins", price: 99, oldPrice: 199, icon: "🔔", group: "Repair & Fault Fixing" },
+
+    // 3. Fan, Motor & Pump
+    { title: "Ceiling Fan Install/Repair", cat: "Fan & Motor", time: "40 mins", price: 199, oldPrice: 399, icon: "🌀", group: "Fan, Motor & Pump" },
+    { title: "Exhaust Fan Repair", cat: "Fan & Motor", time: "35 mins", price: 179, oldPrice: 349, icon: "💨", group: "Fan, Motor & Pump" },
+    { title: "Cooler Motor Repair", cat: "Fan & Motor", time: "50 mins", price: 299, oldPrice: 549, icon: "❄️", group: "Fan, Motor & Pump" },
+    { title: "Water Pump / Borewell", cat: "Fan & Motor", time: "60 mins", price: 399, oldPrice: 699, icon: "🚰", group: "Fan, Motor & Pump" },
+    { title: "Sewing Machine Motor", cat: "Fan & Motor", time: "45 mins", price: 249, oldPrice: 449, icon: "🧵", group: "Fan, Motor & Pump" },
+
+    // 4. Lighting & Decoration
+    { title: "LED / Tube Light Fitting", cat: "Lighting", time: "20 mins", price: 79, oldPrice: 149, icon: "💡", group: "Lighting & Decoration" },
+    { title: "Chandelier / Hanging Light", cat: "Lighting", time: "45 mins", price: 349, oldPrice: 599, icon: "🏮", group: "Lighting & Decoration" },
+    { title: "False Ceiling Profile Light", cat: "Lighting", time: "60 mins", price: 499, oldPrice: 899, icon: "✨", group: "Lighting & Decoration" },
+    { title: "Outdoor / Garden Light", cat: "Lighting", time: "40 mins", price: 249, oldPrice: 449, icon: "🌳", group: "Lighting & Decoration" },
+    { title: "Sensor / Emergency Light", cat: "Lighting", time: "30 mins", price: 199, oldPrice: 349, icon: "🔦", group: "Lighting & Decoration" },
+
+    // 5. AC & Appliance Electricals
+    { title: "AC Point / Electrical Repair", cat: "AC & Geyser", time: "50 mins", price: 349, oldPrice: 599, icon: "❄️", group: "AC & Home Appliance Electricals" },
+    { title: "Geyser Point & Wiring", cat: "AC & Geyser", time: "40 mins", price: 249, oldPrice: 449, icon: "🚿", group: "AC & Home Appliance Electricals" },
+    { title: "Chimney Electrical Work", cat: "AC & Geyser", time: "45 mins", price: 299, oldPrice: 499, icon: "🏠", group: "AC & Home Appliance Electricals" },
+    { title: "Fridge / Washing Machine Fault", cat: "AC & Geyser", time: "60 mins", price: 299, oldPrice: 549, icon: "🧺", group: "AC & Home Appliance Electricals" },
+
+    // 6. Meter, Panel & Commercial
+    { title: "Electric Meter Install/Repair", cat: "Commercial", time: "50 mins", price: 399, oldPrice: 699, icon: "📟", group: "Meter, Panel & Commercial" },
+    { title: "DB / Distribution Board", cat: "Commercial", time: "60 mins", price: 599, oldPrice: 999, icon: "🗄️", group: "Meter, Panel & Commercial" },
+    { title: "Shop / 3-Phase Wiring", cat: "Commercial", time: "90 mins", price: 1499, oldPrice: 2499, icon: "🏪", group: "Meter, Panel & Commercial" },
+    { title: "CCTV Power Supply Wiring", cat: "Commercial", time: "40 mins", price: 299, oldPrice: 549, icon: "📹", group: "Meter, Panel & Commercial" },
+    { title: "UPS / Generator Wiring", cat: "Commercial", time: "60 mins", price: 499, oldPrice: 899, icon: "🔋", group: "Meter, Panel & Commercial" },
+
+    // 7. Emergency Services
+    { title: "24x7 Emergency Electrician", cat: "Emergency", time: "15 mins", price: 199, oldPrice: 399, icon: "🚨", group: "Emergency Services (Noida)" },
+    { title: "Power Outage / Load Check", cat: "Emergency", time: "30 mins", price: 199, oldPrice: 349, icon: "🔦", group: "Emergency Services (Noida)" },
+    { title: "Electrical Safety Inspection", cat: "Emergency", time: "45 mins", price: 299, oldPrice: 499, icon: "🛡️", group: "Emergency Services (Noida)" },
+    { title: "Main Line / Transformer Fault", cat: "Emergency", time: "60 mins", price: 399, oldPrice: 699, icon: "⚡", group: "Emergency Services (Noida)" }
+  ];
+
+  let activeCat = "All";
+  let searchQuery = "";
+  let selectedService = null;
+
+  // Render Tabs
+  function renderTabs() {
+    const tabsEl = document.getElementById("categoryTabs");
+    tabsEl.innerHTML = CATEGORIES.map(cat => 
+      `<button class="tab ${cat === activeCat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
+    ).join("");
+  }
+
+  function setCategory(cat) {
+    activeCat = cat;
+    renderTabs();
+    renderServices();
+  }
+
+  // Render Services Grouped
+  function renderServices() {
+    const container = document.getElementById("servicesContainer");
+    const noResult = document.getElementById("noResult");
+
+    const filtered = SERVICES.filter(s => {
+      const matchCat = activeCat === "All" || s.cat === activeCat;
+      const q = searchQuery.trim().toLowerCase();
+      const matchSearch = !q || s.title.toLowerCase().includes(q) || s.group.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
+      return matchCat && matchSearch;
+    });
+
+    if (filtered.length === 0) {
+      container.innerHTML = "";
+      noResult.style.display = "block";
+      return;
+    }
+    noResult.style.display = "none";
+
+    // Group by 'group'
+    const groups = {};
+    filtered.forEach(s => {
+      if (!groups[s.group]) groups[s.group] = [];
+      groups[s.group].push(s);
+    });
+
+    container.innerHTML = Object.keys(groups).map(groupName => {
+      const cards = groups[groupName].map(s => {
+        const discount = Math.round(((s.oldPrice - s.price) / s.oldPrice) * 100);
+        return `
+          <div class="card" onclick="openBookingModal('${s.title.replace(/'/g, "\\'")}', '${s.time}', ${s.price}, ${s.oldPrice})">
+            <div class="card-img-box">
+              <span class="deal-badge">${discount}% OFF</span>
+              <span class="icon">${s.icon}</span>
+              <span class="time-badge">${s.time}</span>
+            </div>
+            <div class="card-name">${s.title}</div>
+            <div class="card-price">₹${s.price} <del>₹${s.oldPrice}</del></div>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="category-block">
+          <div class="category-title">${groupName}</div>
+          <div class="grid">
