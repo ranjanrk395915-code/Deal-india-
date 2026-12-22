@@ -1,327 +1,583 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Deal India - Electrical Services in Noida</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background-color: #111; display: flex; justify-content: center; min-height: 100vh; }
-    .mobile-frame { width: 100%; max-width: 480px; background-color: #fff; min-height: 100vh; position: relative; padding-bottom: 80px; box-shadow: 0 0 25px rgba(0,0,0,0.5); }
-
-    /* Top Header */
-    .top-header { background: #181818; padding: 14px 16px 26px; color: #fff; position: sticky; top: 0; z-index: 20; }
-    .brand-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .brand { font-size: 18px; font-weight: 800; color: #ffcc00; letter-spacing: 0.5px; display: flex; align-items: center; gap: 6px; }
-    .brand span { color: #fff; }
-    .loc-pill { background: #2a2a2a; color: #ddd; font-size: 11px; padding: 4px 10px; border-radius: 12px; border: 1px solid #3a3a3a; }
-    .search-box { background: #2c2c2c; border-radius: 20px; padding: 10px 14px; width: 100%; color: #fff; font-size: 14px; display: flex; align-items: center; gap: 8px; border: 1px solid #3d3d3d; }
-    .search-box input { background: transparent; border: none; outline: none; color: #fff; width: 100%; font-size: 14px; }
-    .search-box input::placeholder { color: #999; }
-
-    /* Main Sheet */
-    .sheet { background: #fff; border-radius: 22px 22px 0 0; margin-top: -14px; padding: 18px 14px 30px; position: relative; z-index: 25; }
-    .sheet-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .main-title { font-size: 19px; font-weight: 700; color: #1a1a1a; }
-    .my-book-btn { background: #fff4cc; color: #7a5800; border: 1px solid #f0d478; padding: 6px 10px; border-radius: 14px; font-size: 11px; font-weight: 700; cursor: pointer; }
-    .sub-title { font-size: 12px; color: #666; margin-bottom: 12px; }
-
-    /* Category Filter Pills */
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding: 6px 0 14px; scrollbar-width: none; }
-    .tabs::-webkit-scrollbar { display: none; }
-    .tab { background: #f3f3f3; color: #444; border: 1px solid #e2e2e2; padding: 7px 13px; border-radius: 18px; font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer; transition: 0.2s; }
-    .tab.active { background: #181818; color: #ffcc00; border-color: #181818; }
-
-    /* Category Section */
-    .category-block { margin-top: 16px; }
-    .category-title { font-size: 15px; font-weight: 700; color: #2b2b2b; margin-bottom: 10px; border-left: 4px solid #ffcc00; padding-left: 8px; }
-
-    /* 4-Column Grid like Screenshot */
-    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 9px; }
-    .card { text-align: center; cursor: pointer; transition: transform 0.15s; }
-    .card:active { transform: scale(0.96); }
-    .card-img-box { background: #f5f5f5; border-radius: 14px; height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; padding: 4px; border: 1px solid #eee; }
-    .icon { font-size: 30px; margin-bottom: 8px; }
-    .time-badge { position: absolute; bottom: 5px; background: #fff; color: #138a5b; font-size: 9.5px; font-weight: 700; padding: 2px 5px; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.12); }
-    .deal-badge { position: absolute; top: 5px; right: 5px; background: #ffcc00; color: #111; font-size: 8.5px; font-weight: 800; padding: 2px 4px; border-radius: 5px; }
-    .card-name { font-size: 11.5px; color: #222; margin-top: 6px; line-height: 1.25; font-weight: 600; height: 29px; overflow: hidden; }
-    .card-price { font-size: 11px; color: #111; font-weight: 800; margin-top: 2px; }
-    .card-price del { color: #999; font-weight: 400; font-size: 9.5px; margin-left: 3px; }
-
-    .no-result { text-align: center; padding: 30px 10px; color: #777; font-size: 14px; display: none; }
-
-    /* Bottom Fixed Bar */
-    .bottom-bar { position: fixed; bottom: 0; width: 100%; max-width: 480px; background: #fff; border-top: 1px solid #e5e5e5; display: flex; padding: 8px 12px; gap: 8px; z-index: 30; box-shadow: 0 -4px 15px rgba(0,0,0,0.08); }
-    .bottom-btn { flex: 1; padding: 10px 6px; border-radius: 12px; font-size: 12px; font-weight: 700; text-align: center; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 5px; cursor: pointer; border: none; }
-    .btn-call { background: #181818; color: #fff; }
-    .btn-wa { background: #25D366; color: #fff; }
-    .btn-emg { background: #e63946; color: #fff; }
-
-    /* Floating Emergency Button */
-    .float-emg { position: fixed; bottom: 76px; right: calc(50% - 228px); background: #e63946; color: #fff; border: none; border-radius: 30px; padding: 10px 14px; font-size: 12px; font-weight: 800; box-shadow: 0 4px 14px rgba(230,57,70,0.45); cursor: pointer; z-index: 29; display: flex; align-items: center; gap: 5px; animation: pulse 1.8s infinite; }
-    @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.04); } 100% { transform: scale(1); } }
-    @media (max-width: 480px) { .float-emg { right: 14px; } }
-
-    /* Modal */
-    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 100; display: none; align-items: flex-end; justify-content: center; }
-    .modal-overlay.open { display: flex; }
-    .modal { background: #fff; width: 100%; max-width: 480px; border-radius: 22px 22px 0 0; padding: 20px 16px 24px; max-height: 90vh; overflow-y: auto; animation: slideUp 0.25s ease; }
-    @keyframes slideUp { from { transform: translateY(40px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .modal-title { font-size: 17px; font-weight: 800; color: #111; }
-    .close-x { background: #f0f0f0; border: none; width: 30px; height: 30px; border-radius: 50%; font-size: 16px; font-weight: 700; cursor: pointer; }
-    .selected-service-box { background: #fff9e6; border: 1px solid #f5d57a; border-radius: 12px; padding: 10px 12px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .selected-service-box strong { font-size: 14px; color: #222; }
-    .selected-service-box span { font-size: 14px; font-weight: 800; color: #138a5b; }
-
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 12px; font-weight: 700; color: #444; margin-bottom: 5px; }
-    .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 10px; font-size: 14px; outline: none; background: #fafafa; }
-    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: #181818; background: #fff; }
-    .submit-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 13px; border-radius: 12px; font-size: 15px; font-weight: 800; cursor: pointer; margin-top: 6px; display: flex; justify-content: center; align-items: center; gap: 8px; }
-    .call-alt-btn { width: 100%; background: #181818; color: #fff; border: none; padding: 11px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 8px; text-decoration: none; display: block; text-align: center; }
-
-    /* Bookings list */
-    .booking-item { border: 1px solid #e5e5e5; border-radius: 12px; padding: 12px; margin-bottom: 10px; background: #fafafa; }
-    .booking-item h4 { font-size: 14px; color: #111; margin-bottom: 3px; }
-    .booking-item p { font-size: 12px; color: #555; line-height: 1.4; }
-    .booking-status { display: inline-block; background: #e6f7ee; color: #138a5b; font-size: 10px; font-weight: 700; padding: 2px 7px; border-radius: 8px; margin-top: 6px; }
-
-    /* Toast */
-    .toast { position: fixed; bottom: 130px; left: 50%; transform: translateX(-50%); background: #181818; color: #ffcc00; padding: 9px 16px; border-radius: 20px; font-size: 12px; font-weight: 600; z-index: 200; display: none; white-space: nowrap; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d81b2a">
+<title>DEAL INDIA – Electrical Products & Engineering Services</title>
+<meta name="description" content="DEAL INDIA – Buy electrical products online (wires, MCB, LED lights, fans, inverters, CCTV, solar) and book trusted electrical engineering services. Customer care 6206819452.">
+<meta name="keywords" content="electrical products, electrical services, MCB, wires, LED lights, ceiling fan, inverter, solar, CCTV installation, electrician India, DEAL INDIA">
+<meta name="author" content="DEAL INDIA">
+<meta property="og:title" content="DEAL INDIA – Electrical Products & Engineering Services">
+<meta property="og:description" content="Shop electrical products & book electrical services online. Call 6206819452.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d81b2a'/%3E%3Cpath d='M34 8L18 36h12l-4 20 20-30H33z' fill='%23fff'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"OnlineStore",
+  "name":"DEAL INDIA",
+  "description":"Electrical Products & Engineering Services",
+  "telephone":"+916206819452",
+  "areaServed":"India",
+  "priceRange":"₹₹"
+}
+</script>
 </head>
 <body>
 
-<div class="mobile-frame">
-  <!-- Top Header -->
-  <div class="top-header">
-    <div class="brand-row">
-      <div class="brand">⚡ DEAL <span>INDIA</span></div>
-      <div class="loc-pill">📍 Noida & Nearby</div>
+<!-- ================= TOP BAR ================= -->
+<div class="topbar">
+  <div class="container topbar-in">
+    <span class="topbar-note">⚡ Free Delivery above ₹499 &nbsp;|&nbsp; 100% Genuine Products</span>
+    <div class="topbar-contact">
+      <a href="tel:+916206819452" class="topbar-link">📞 Customer Care: 6206819452</a>
+      <a href="https://wa.me/916206819452" target="_blank" rel="noopener" class="topbar-link wa">💬 WhatsApp Support</a>
     </div>
-    <div class="search-box">
-      <span>🔍</span>
-      <input type="text" id="searchInput" placeholder="Search electrical service in Noida...">
-    </div>
-  </div>
-
-  <!-- White Sheet -->
-  <div class="sheet">
-    <div class="sheet-header">
-      <div class="main-title">All Electrical Services</div>
-      <button class="my-book-btn" onclick="openBookingsModal()">📋 My Bookings</button>
-    </div>
-    <div class="sub-title">Verified Electricians • Doorstep Service in Noida • Best Deals</div>
-
-    <!-- Category Tabs -->
-    <div class="tabs" id="categoryTabs"></div>
-
-    <!-- Services Container -->
-    <div id="servicesContainer"></div>
-    <div class="no-result" id="noResult">😕 कोई सर्विस नहीं मिली। दूसरा कीवर्ड आज़माएँ या Call करें।</div>
   </div>
 </div>
 
-<!-- Floating Emergency Button -->
-<button class="float-emg" onclick="openBookingModal('Emergency Electrician Visit', '15 mins', 199, 399)">
-  🚨 Emergency Electrician
-</button>
+<!-- ================= HEADER ================= -->
+<header class="header" id="header">
+  <div class="container header-in">
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Menu">
+      <svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
 
-<!-- Bottom Bar -->
-<div class="bottom-bar">
-  <a href="tel:6206819452" class="bottom-btn btn-call">📞 Call Now</a>
-  <a href="https://wa.me/916206819452?text=नमस्ते%20Deal%20India%20Noida%2C%20मुझे%20Electrician%20की%20ज़रूरत%20है" target="_blank" class="bottom-btn btn-wa">💬 WhatsApp</a>
+    <a href="#" class="logo" aria-label="DEAL INDIA Home">
+      <span class="logo-mark">
+        <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d81b2a"/><path d="M34 8L18 36h12l-4 20 20-30H33z" fill="#fff"/></svg>
+      </span>
+      <span class="logo-text">
+        <strong>DEAL INDIA</strong>
+        <small>Electrical Products &amp; Engineering Services</small>
+      </span>
+    </a>
+
+    <form class="searchbar" id="searchForm" role="search">
+      <input type="search" id="searchInput" placeholder="Search products, brands & services…" aria-label="Search products" autocomplete="off">
+      <button type="submit" aria-label="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </form>
+
+    <div class="header-actions">
+      <button class="h-action" id="loginBtn">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span id="loginLabel">Login</span>
+      </button>
+      <button class="h-action" id="ordersBtn">
+        <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 9h8M8 13h8M8 17h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        <span>My Orders</span>
+      </button>
+      <button class="h-action" id="wishlistBtn">
+        <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A3.9 3.9 0 0 1 12 8a3.9 3.9 0 0 1 7 2.7C19 15.6 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+        <span>Wishlist</span>
+        <em class="count-badge" id="wishCount">0</em>
+      </button>
+      <button class="h-action cart-action" id="cartBtn">
+        <svg viewBox="0 0 24 24"><path d="M4 5h2l2 11h10l2-8H7" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="20" r="1.6" fill="currentColor"/><circle cx="17" cy="20" r="1.6" fill="currentColor"/></svg>
+        <span>Cart</span>
+        <em class="count-badge" id="cartCount">0</em>
+      </button>
+    </div>
+  </div>
+
+  <!-- Category Nav -->
+  <nav class="nav-cats" id="navCats" aria-label="Categories"></nav>
+</header>
+
+<!-- ================= HERO SLIDER ================= -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="slider" id="slider">
+      <div class="slide active" style="--g1:#d81b2a;--g2:#ff6a3d">
+        <div class="slide-content">
+          <span class="pill">⚡ MEGA ELECTRICAL SALE</span>
+          <h1>Up to <em>55% OFF</em> on Electrical Products</h1>
+          <p>Wires, MCB, LED Lights, Fans, Inverters &amp; more — genuine brands, doorstep delivery across India.</p>
+          <div class="slide-btns">
+            <a href="#shop" class="btn btn-white">Shop Now</a>
+            <a href="#services" class="btn btn-outline-white">Book a Service</a>
+          </div>
+        </div>
+        <div class="slide-art">🔌</div>
+      </div>
+
+      <div class="slide" style="--g1:#111827;--g2:#d81b2a">
+        <div class="slide-content">
+          <span class="pill">🛠️ CERTIFIED ENGINEERS</span>
+          <h1>Expert Electrical Services at <em>Home</em></h1>
+          <p>Wiring, fan &amp; light installation, geyser fitting, inverter setup, panel work &amp; safety inspection — starting ₹149.</p>
+          <div class="slide-btns">
+            <a href="#services" class="btn btn-white">Book Now</a>
+            <a href="tel:+916206819452" class="btn btn-outline-white">📞 6206819452</a>
+          </div>
+        </div>
+        <div class="slide-art">🛠️</div>
+      </div>
+
+      <div class="slide" style="--g1:#0f766e;--g2:#22c55e">
+        <div class="slide-content">
+          <span class="pill">☀️ SOLAR &amp; CCTV SPECIAL</span>
+          <h1>Solar Panels &amp; CCTV Kits</h1>
+          <p>Save on electricity bills. Professional solar installation and CCTV setup with warranty support.</p>
+          <div class="slide-btns">
+            <a href="#shop" class="btn btn-white">Explore</a>
+            <a href="https://wa.me/916206819452" target="_blank" rel="noopener" class="btn btn-outline-white">WhatsApp Us</a>
+          </div>
+        </div>
+        <div class="slide-art">☀️</div>
+      </div>
+
+      <button class="slider-arrow prev" id="slidePrev" aria-label="Previous">‹</button>
+      <button class="slider-arrow next" id="slideNext" aria-label="Next">›</button>
+      <div class="slider-dots" id="sliderDots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SERVICES BOOKING BANNER ================= -->
+<section class="svc-banner">
+  <div class="container svc-banner-in">
+    <div class="svc-banner-text">
+      <h2>Need an Electrician Today?</h2>
+      <p>Book verified electrical services online. Same-day slots available in most cities.</p>
+    </div>
+    <div class="svc-banner-actions">
+      <button class="btn btn-dark" id="bookServiceBtn">⚡ Book Electrical Service</button>
+      <a href="tel:+916206819452" class="btn btn-white-outline">📞 Call 6206819452</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRUST STRIP ================= -->
+<section class="trust-strip">
+  <div class="container trust-grid">
+    <div class="trust-item"><span>🚚</span><div><strong>Fast Delivery</strong><small>All over India</small></div></div>
+    <div class="trust-item"><span>✅</span><div><strong>100% Genuine</strong><small>Branded products</small></div></div>
+    <div class="trust-item"><span>🛡️</span><div><strong>Warranty Support</strong><small>Manufacturer backed</small></div></div>
+    <div class="trust-item"><span>💬</span><div><strong>24×7 Support</strong><small>Call &amp; WhatsApp</small></div></div>
+  </div>
+</section>
+
+<!-- ================= CATEGORIES ================= -->
+<section class="section" id="categories">
+  <div class="container">
+    <div class="section-head">
+      <h2>Shop By Category</h2>
+      <p>Everything electrical — from wires to automation</p>
+    </div>
+    <div class="cat-grid" id="categoryGrid"></div>
+  </div>
+</section>
+
+<!-- ================= BEST SELLERS ================= -->
+<section class="section alt" id="bestSellers">
+  <div class="container">
+    <div class="section-head">
+      <h2>Best Selling Products</h2>
+      <p>Most ordered electrical products by our customers</p>
+    </div>
+    <div class="product-grid" id="bestGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SERVICES ================= -->
+<section class="section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <h2>Popular Electrical Services</h2>
+      <p>Verified engineers • Transparent pricing • Service warranty</p>
+    </div>
+    <div class="service-grid" id="serviceGrid"></div>
+  </div>
+</section>
+
+<!-- ================= SPECIAL OFFERS ================= -->
+<section class="section alt" id="offers">
+  <div class="container">
+    <div class="section-head">
+      <h2>Special Offers 🔥</h2>
+      <p>Limited period deals — grab them before they're gone</p>
+    </div>
+    <div class="product-grid" id="offersGrid"></div>
+  </div>
+</section>
+
+<!-- ================= NEW ARRIVALS ================= -->
+<section class="section" id="newArrivals">
+  <div class="container">
+    <div class="section-head">
+      <h2>New Arrivals</h2>
+      <p>Latest additions to the DEAL INDIA catalogue</p>
+    </div>
+    <div class="product-grid" id="newGrid"></div>
+  </div>
+</section>
+
+<!-- ================= ALL PRODUCTS + FILTERS ================= -->
+<section class="section alt" id="shop">
+  <div class="container">
+    <div class="section-head">
+      <h2>All Products</h2>
+      <p>Search, filter and sort through our full catalogue</p>
+    </div>
+
+    <div class="filters" id="filters">
+      <input type="search" id="filterSearch" placeholder="🔍 Search products…" aria-label="Search products">
+      <select id="filterCategory" aria-label="Filter by category"><option value="all">All Categories</option></select>
+      <select id="filterBrand" aria-label="Filter by brand"><option value="all">All Brands</option></select>
+      <select id="filterSort" aria-label="Sort products">
+        <option value="popular">Sort: Popular</option>
+        <option value="low">Price: Low to High</option>
+        <option value="high">Price: High to Low</option>
+        <option value="discount">Biggest Discount</option>
+        <option value="name">Name A–Z</option>
+      </select>
+      <button class="btn btn-ghost" id="clearFilters">Clear</button>
+    </div>
+
+    <div class="results-info" id="resultsInfo"></div>
+    <div class="product-grid" id="shopGrid"></div>
+    <div class="empty" id="shopEmpty" hidden>😕 No products found. Try a different search or filter.</div>
+  </div>
+</section>
+
+<!-- ================= BRANDS ================= -->
+<section class="section" id="brands">
+  <div class="container">
+    <div class="section-head">
+      <h2>Top Electrical Brands</h2>
+      <p>Authorised &amp; genuine brand partners</p>
+    </div>
+    <div class="brand-grid" id="brandGrid"></div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="section alt" id="reviews">
+  <div class="container">
+    <div class="section-head">
+      <h2>Customer Reviews</h2>
+      <p>What our customers say about DEAL INDIA</p>
+    </div>
+    <div class="review-grid" id="reviewGrid"></div>
+  </div>
+</section>
+
+<!-- ================= WHY CHOOSE ================= -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head">
+      <h2>Why Choose DEAL INDIA</h2>
+      <p>Your trusted electrical partner</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-card"><span>🏷️</span><h3>Best Prices</h3><p>Direct brand pricing with regular discounts and coupon savings.</p></div>
+      <div class="why-card"><span>🔧</span><h3>Skilled Engineers</h3><p>Background-verified electricians for home, commercial &amp; industrial work.</p></div>
+      <div class="why-card"><span>📦</span><h3>Genuine Products</h3><p>Only authorised branded electrical goods with valid warranty.</p></div>
+      <div class="why-card"><span>🚀</span><h3>Quick Delivery</h3><p>Fast dispatch across India with order tracking.</p></div>
+      <div class="why-card"><span>💳</span><h3>Flexible Payment</h3><p>Cash on Delivery available. Online payment link on request.</p></div>
+      <div class="why-card"><span>📞</span><h3>Real Human Support</h3><p>Talk to our team directly at 6206819452 — call or WhatsApp.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WHATSAPP SUPPORT ================= -->
+<section class="wa-support">
+  <div class="container wa-support-in">
+    <div class="wa-support-icon">💬</div>
+    <div class="wa-support-text">
+      <h2>Need Help? Chat with us on WhatsApp</h2>
+      <p>Product enquiry, order status, service booking or complaint — our support team replies fast.</p>
+    </div>
+    <div class="wa-support-actions">
+      <a href="https://wa.me/916206819452" target="_blank" rel="noopener" class="btn btn-wa">Chat on WhatsApp</a>
+      <a href="tel:+916206819452" class="btn btn-white">📞 6206819452</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="footer-col">
+      <div class="logo footer-logo">
+        <span class="logo-mark">
+          <svg viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#d81b2a"/><path d="M34 8L18 36h12l-4 20 20-30H33z" fill="#fff"/></svg>
+        </span>
+        <span class="logo-text"><strong>DEAL INDIA</strong><small>Electrical Products &amp; Engineering Services</small></span>
+      </div>
+      <p class="footer-about">DEAL INDIA is an Indian e-commerce and electrical services marketplace offering genuine electrical products and professional engineering services across the country.</p>
+      <div class="footer-contact">
+        <a href="tel:+916206819452">📞 Customer Care: 6206819452</a>
+        <a href="https://wa.me/916206819452" target="_blank" rel="noopener">💬 WhatsApp: 6206819452</a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>Shop</h4>
+      <ul>
+        <li><a href="#categories">All Categories</a></li>
+        <li><a href="#bestSellers">Best Sellers</a></li>
+        <li><a href="#offers">Special Offers</a></li>
+        <li><a href="#newArrivals">New Arrivals</a></li>
+        <li><a href="#shop">All Products</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Home Electrical Services</a></li>
+        <li><a href="#services">Electrical Wiring</a></li>
+        <li><a href="#services">Fan &amp; Light Installation</a></li>
+        <li><a href="#services">Inverter Installation</a></li>
+        <li><a href="#services">Solar &amp; CCTV Installation</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Account &amp; Help</h4>
+      <ul>
+        <li><a href="#" id="footerLogin">Login / Signup</a></li>
+        <li><a href="#" id="footerOrders">My Orders</a></li>
+        <li><a href="#" id="footerBookings">My Bookings</a></li>
+        <li><a href="#" id="footerAdmin">Admin Panel</a></li>
+        <li><a href="https://wa.me/916206819452" target="_blank" rel="noopener">Contact Support</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container footer-bottom-in">
+      <span>© <span id="year"></span> DEAL INDIA. All rights reserved.</span>
+      <span>Customer Care: <a href="tel:+916206819452">6206819452</a> · WhatsApp: <a href="https://wa.me/916206819452" target="_blank" rel="noopener">6206819452</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= FLOATING BUTTONS ================= -->
+<div class="fab-stack">
+  <a href="https://wa.me/916206819452" target="_blank" rel="noopener" class="fab fab-wa" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2c5.44 0 9.84-4.4 9.84-9.84S17.48 2 12.04 2zm5.7 13.9c-.24.68-1.4 1.3-1.94 1.36-.5.06-1.14.08-1.84-.12-.42-.12-.98-.32-1.68-.62-2.96-1.28-4.9-4.26-5.04-4.46-.14-.2-1.2-1.6-1.2-3.06 0-1.46.76-2.18 1.04-2.48.28-.3.6-.38.8-.38h.58c.18 0 .44-.06.68.52.24.6.84 2.06.92 2.2.08.16.12.34.02.54-.1.2-.14.32-.28.5-.14.18-.3.4-.42.54-.14.14-.28.3-.12.58.16.28.72 1.18 1.54 1.92 1.06.94 1.94 1.24 2.22 1.38.28.14.44.12.6-.08.16-.2.7-.82.88-1.1.18-.28.36-.24.62-.14.26.1 1.64.78 1.92.92.28.14.46.22.54.34.08.14.08.78-.16 1.46z"/></svg>
+  </a>
+  <a href="tel:+916206819452" class="fab fab-call" aria-label="Call now">
+    <svg viewBox="0 0 24 24"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.2.4 2.4.6 3.7.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.7.1.4 0 .8-.2 1l-2.3 2.1z"/></svg>
+  </a>
 </div>
 
-<!-- Booking Modal -->
-<div class="modal-overlay" id="bookingModal">
-  <div class="modal">
+<!-- ================= OVERLAY ================= -->
+<div class="overlay" id="overlay"></div>
+
+<!-- ================= CART DRAWER ================= -->
+<aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</aside>
+
+<!-- ================= MOBILE MENU DRAWER ================= -->
+<aside class="drawer drawer-left" id="menuDrawer" aria-label="Menu">
+  <div class="drawer-head">
+    <h3>Menu</h3>
+    <button class="modal-x" data-close aria-label="Close">×</button>
+  </div>
+  <div class="drawer-body" id="menuBody"></div>
+</aside>
+
+<!-- ================= MODALS ================= -->
+
+<!-- Product Detail -->
+<div class="modal" id="productModal">
+  <div class="modal-card modal-lg">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- Auth -->
+<div class="modal" id="authModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Close">×</button>
     <div class="modal-head">
-      <div class="modal-title">⚡ Book Electrical Service</div>
-      <button class="close-x" onclick="closeModal('bookingModal')">✕</button>
+      <h3 id="authTitle">Login</h3>
+      <p id="authSub">Login to manage your orders &amp; bookings</p>
     </div>
-
-    <div class="selected-service-box">
-      <div>
-        <strong id="modalServiceName">Service</strong>
-        <div style="font-size:11px;color:#666;" id="modalServiceTime">45 mins</div>
-      </div>
-      <span id="modalServicePrice">₹149</span>
+    <div class="tabs">
+      <button class="tab active" data-auth-tab="login">Login</button>
+      <button class="tab" data-auth-tab="register">Sign Up</button>
     </div>
-
-    <form id="bookingForm" onsubmit="submitBooking(event)">
-      <div class="form-group">
-        <label>आपका नाम *</label>
-        <input type="text" id="custName" required placeholder="जैसे: राहुल शर्मा">
+    <form id="authForm" class="form">
+      <div class="field" id="nameField" hidden>
+        <label>Full Name</label>
+        <input type="text" name="name" placeholder="Enter your full name">
       </div>
-      <div class="form-group">
-        <label>मोबाइल नंबर (10 अंक) *</label>
-        <input type="tel" id="custPhone" required pattern="[6-9][0-9]{9}" maxlength="10" placeholder="9876543210">
+      <div class="field">
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile" maxlength="10" placeholder="10-digit mobile number" required>
       </div>
-      <div class="form-group">
-        <label>Noida में पता / Sector *</label>
-        <input type="text" id="custAddress" required placeholder="जैसे: Sector 62, Noida, Flat/House No.">
+      <div class="field">
+        <label>Password</label>
+        <input type="password" name="password" placeholder="Enter password" required>
       </div>
-      <div class="form-group">
-        <label>समय (Slot) चुनें *</label>
-        <select id="custSlot" required>
-          <option value="आज - जल्द से जल्द (Emergency)">आज - जल्द से जल्द (Emergency)</option>
-          <option value="आज - दोपहर (12 PM - 4 PM)">आज - दोपहर (12 PM - 4 PM)</option>
-          <option value="आज - शाम (4 PM - 8 PM)">आज - शाम (4 PM - 8 PM)</option>
-          <option value="कल - सुबह (9 AM - 12 PM)">कल - सुबह (9 AM - 12 PM)</option>
-          <option value="कल - शाम (4 PM - 8 PM)">कल - शाम (4 PM - 8 PM)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>समस्या / नोट (ऑप्शनल)</label>
-        <textarea id="custNote" rows="2" placeholder="जैसे: पंखा नहीं चल रहा, शॉर्ट सर्किट है..."></textarea>
-      </div>
-
-      <button type="submit" class="submit-btn">💬 Confirm & Book on WhatsApp</button>
-      <a href="tel:6206819452" class="call-alt-btn">📞 या सीधे कॉल करें: 6206819452</a>
+      <button type="submit" class="btn btn-primary btn-block" id="authSubmit">Login</button>
+      <p class="form-note">By continuing you agree to be contacted on <strong>6206819452</strong> for order updates.</p>
     </form>
   </div>
 </div>
 
-<!-- My Bookings Modal -->
-<div class="modal-overlay" id="bookingsModal">
-  <div class="modal">
+<!-- Checkout -->
+<div class="modal" id="checkoutModal">
+  <div class="modal-card modal-lg">
+    <button class="modal-x" data-close aria-label="Close">×</button>
     <div class="modal-head">
-      <div class="modal-title">📋 My Bookings</div>
-      <button class="close-x" onclick="closeModal('bookingsModal')">✕</button>
+      <h3>Checkout</h3>
+      <p>Enter your delivery details</p>
     </div>
-    <div id="bookingsList"></div>
+    <div class="checkout-grid">
+      <form id="checkoutForm" class="form">
+        <div class="field"><label>Full Name *</label><input type="text" name="name" required placeholder="Your full name"></div>
+        <div class="field"><label>Mobile Number *</label><input type="tel" name="mobile" maxlength="10" required placeholder="10-digit mobile"></div>
+        <div class="field"><label>Email (optional)</label><input type="email" name="email" placeholder="you@email.com"></div>
+        <div class="field"><label>Full Address *</label><textarea name="address" rows="2" required placeholder="House / Flat, Street, Landmark"></textarea></div>
+        <div class="field-row">
+          <div class="field"><label>City *</label><input type="text" name="city" required placeholder="City"></div>
+          <div class="field"><label>PIN Code *</label><input type="text" name="pincode" maxlength="6" required placeholder="6-digit PIN"></div>
+        </div>
+        <div class="field">
+          <label>Payment Method *</label>
+          <div class="pay-options">
+            <label class="pay-opt"><input type="radio" name="payment" value="Cash on Delivery" checked><span>💵 Cash on Delivery</span></label>
+            <label class="pay-opt"><input type="radio" name="payment" value="Online Payment"><span>💳 Online Payment</span></label>
+          </div>
+          <p class="form-note" id="onlineNote" hidden>Online payment: after placing the order, our team will send you a secure payment link on WhatsApp from <strong>6206819452</strong>. Order is confirmed only after payment is received.</p>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Place Order</button>
+      </form>
+      <aside class="order-summary" id="checkoutSummary"></aside>
+    </div>
   </div>
 </div>
 
-<div class="toast" id="toast">Booking सेव हो गई! WhatsApp खुल रहा है...</div>
+<!-- Booking -->
+<div class="modal" id="bookingModal">
+  <div class="modal-card modal-lg">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-head">
+      <h3>Book Electrical Service</h3>
+      <p>Fill the form — our engineer will contact you shortly</p>
+    </div>
+    <form id="bookingForm" class="form">
+      <div class="field-row">
+        <div class="field"><label>Customer Name *</label><input type="text" name="name" required placeholder="Your full name"></div>
+        <div class="field"><label>Mobile Number *</label><input type="tel" name="mobile" maxlength="10" required placeholder="10-digit mobile"></div>
+      </div>
+      <div class="field"><label>Full Address *</label><textarea name="address" rows="2" required placeholder="House / Flat, Street, Landmark"></textarea></div>
+      <div class="field-row">
+        <div class="field"><label>City *</label><input type="text" name="city" required placeholder="City"></div>
+        <div class="field"><label>PIN Code *</label><input type="text" name="pincode" maxlength="6" required placeholder="6-digit PIN"></div>
+      </div>
+      <div class="field"><label>Select Service *</label><select name="service" id="bookingService" required></select></div>
+      <div class="field"><label>Problem Description *</label><textarea name="description" rows="3" required placeholder="Describe the electrical problem or work required"></textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Preferred Date *</label><input type="date" name="preferredDate" required></div>
+        <div class="field"><label>Preferred Time *</label>
+          <select name="preferredTime" required>
+            <option value="">Select slot</option>
+            <option>09:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 03:00 PM</option>
+            <option>03:00 PM – 06:00 PM</option>
+            <option>06:00 PM – 09:00 PM</option>
+          </select>
+        </div>
+      </div>
+      <div class="field"><label>Upload Problem Image (optional)</label><input type="file" name="image" accept="image/*"></div>
+      <button type="submit" class="btn btn-primary btn-block">Confirm Booking</button>
+    </form>
+  </div>
+</div>
 
-<script>
-  const WHATSAPP_NUMBER = "916206819452"; // Deal India Noida (6206819452)
-  const CALL_NUMBER = "6206819452";
+<!-- My Orders / Bookings -->
+<div class="modal" id="ordersModal">
+  <div class="modal-card modal-lg">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-head"><h3 id="ordersTitle">My Orders</h3></div>
+    <div class="tabs">
+      <button class="tab active" data-otab="orders">My Orders</button>
+      <button class="tab" data-otab="bookings">My Bookings</button>
+    </div>
+    <div id="ordersBody" class="list-body"></div>
+  </div>
+</div>
 
-  const CATEGORIES = [
-    "All",
-    "Wiring",
-    "Repair",
-    "Fan & Motor",
-    "Lighting",
-    "AC & Geyser",
-    "Commercial",
-    "Emergency"
-  ];
+<!-- Track Order -->
+<div class="modal" id="trackModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-head"><h3>Track Order</h3><p>Enter your Order ID to see status</p></div>
+    <form id="trackForm" class="form">
+      <div class="field"><label>Order ID</label><input type="text" name="orderId" placeholder="e.g. DIXXXXXXX" required></div>
+      <button type="submit" class="btn btn-primary btn-block">Track Order</button>
+    </form>
+    <div id="trackResult" class="track-result"></div>
+  </div>
+</div>
 
-  const SERVICES = [
-    // 1. Wiring & Installation
-    { title: "House Wiring / Rewiring", cat: "Wiring", time: "60 mins", price: 999, oldPrice: 1799, icon: "🏠", group: "Wiring & Installation" },
-    { title: "Switchboard & Socket", cat: "Wiring", time: "45 mins", price: 199, oldPrice: 349, icon: "🔌", group: "Wiring & Installation" },
-    { title: "MCB / Fuse Box Fitting", cat: "Wiring", time: "30 mins", price: 249, oldPrice: 449, icon: "⚡", group: "Wiring & Installation" },
-    { title: "Inverter & Stabilizer Wiring", cat: "Wiring", time: "40 mins", price: 349, oldPrice: 599, icon: "🔋", group: "Wiring & Installation" },
-    { title: "Fan / Light Point New", cat: "Wiring", time: "35 mins", price: 149, oldPrice: 299, icon: "💡", group: "Wiring & Installation" },
+<!-- Success -->
+<div class="modal" id="successModal">
+  <div class="modal-card">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="success-box">
+      <div class="success-ico">✓</div>
+      <h3 id="successTitle">Order Placed!</h3>
+      <p id="successMsg"></p>
+      <div class="success-id" id="successId"></div>
+      <div class="success-actions">
+        <a href="https://wa.me/916206819452" target="_blank" rel="noopener" class="btn btn-wa">💬 WhatsApp Us</a>
+        <a href="tel:+916206819452" class="btn btn-primary">📞 Call 6206819452</a>
+      </div>
+      <button class="btn btn-ghost btn-block" data-close>Close</button>
+    </div>
+  </div>
+</div>
 
-    // 2. Repair & Fault Fixing
-    { title: "Short Circuit Repair", cat: "Repair", time: "30 mins", price: 199, oldPrice: 399, icon: "⚡", group: "Repair & Fault Fixing" },
-    { title: "Switch / Socket Repair", cat: "Repair", time: "25 mins", price: 99, oldPrice: 199, icon: "🔘", group: "Repair & Fault Fixing" },
-    { title: "MCB Tripping Fix", cat: "Repair", time: "30 mins", price: 199, oldPrice: 349, icon: "🛑", group: "Repair & Fault Fixing" },
-    { title: "Wire Cut / Earthing Fault", cat: "Repair", time: "45 mins", price: 299, oldPrice: 499, icon: "🛠️", group: "Repair & Fault Fixing" },
-    { title: "Doorbell Repair", cat: "Repair", time: "20 mins", price: 99, oldPrice: 199, icon: "🔔", group: "Repair & Fault Fixing" },
+<!-- Admin -->
+<div class="modal" id="adminModal">
+  <div class="modal-card modal-xl">
+    <button class="modal-x" data-close aria-label="Close">×</button>
+    <div class="modal-head"><h3>Admin Dashboard</h3><p>Secure area — authorised personnel only</p></div>
 
-    // 3. Fan, Motor & Pump
-    { title: "Ceiling Fan Install/Repair", cat: "Fan & Motor", time: "40 mins", price: 199, oldPrice: 399, icon: "🌀", group: "Fan, Motor & Pump" },
-    { title: "Exhaust Fan Repair", cat: "Fan & Motor", time: "35 mins", price: 179, oldPrice: 349, icon: "💨", group: "Fan, Motor & Pump" },
-    { title: "Cooler Motor Repair", cat: "Fan & Motor", time: "50 mins", price: 299, oldPrice: 549, icon: "❄️", group: "Fan, Motor & Pump" },
-    { title: "Water Pump / Borewell", cat: "Fan & Motor", time: "60 mins", price: 399, oldPrice: 699, icon: "🚰", group: "Fan, Motor & Pump" },
-    { title: "Sewing Machine Motor", cat: "Fan & Motor", time: "45 mins", price: 249, oldPrice: 449, icon: "🧵", group: "Fan, Motor & Pump" },
+    <div id="adminLogin">
+      <form id="adminLoginForm" class="form" style="max-width:380px;margin:0 auto">
+        <div class="field"><label>Admin Password</label><input type="password" name="password" placeholder="Enter admin password" required></div>
+        <button type="submit" class="btn btn-primary btn-block">Unlock Admin Panel</button>
+      </form>
+    </div>
 
-    // 4. Lighting & Decoration
-    { title: "LED / Tube Light Fitting", cat: "Lighting", time: "20 mins", price: 79, oldPrice: 149, icon: "💡", group: "Lighting & Decoration" },
-    { title: "Chandelier / Hanging Light", cat: "Lighting", time: "45 mins", price: 349, oldPrice: 599, icon: "🏮", group: "Lighting & Decoration" },
-    { title: "False Ceiling Profile Light", cat: "Lighting", time: "60 mins", price: 499, oldPrice: 899, icon: "✨", group: "Lighting & Decoration" },
-    { title: "Outdoor / Garden Light", cat: "Lighting", time: "40 mins", price: 249, oldPrice: 449, icon: "🌳", group: "Lighting & Decoration" },
-    { title: "Sensor / Emergency Light", cat: "Lighting", time: "30 mins", price: 199, oldPrice: 349, icon: "🔦", group: "Lighting & Decoration" },
+    <div id="adminPanel" hidden>
+      <div class="admin-tabs">
+        <button class="tab active" data-atab="products">Products</button>
+        <button class="tab" data-atab="orders">Orders</button>
+        <button class="tab" data-atab="bookings">Bookings</button>
+        <button class="tab" data-atab="customers">Customers</button>
+        <button class="tab" data-atab="reports">Reports</button>
+      </div>
+      <div id="adminBody" class="admin-body"></div>
+    </div>
+  </div>
+</div>
 
-    // 5. AC & Appliance Electricals
-    { title: "AC Point / Electrical Repair", cat: "AC & Geyser", time: "50 mins", price: 349, oldPrice: 599, icon: "❄️", group: "AC & Home Appliance Electricals" },
-    { title: "Geyser Point & Wiring", cat: "AC & Geyser", time: "40 mins", price: 249, oldPrice: 449, icon: "🚿", group: "AC & Home Appliance Electricals" },
-    { title: "Chimney Electrical Work", cat: "AC & Geyser", time: "45 mins", price: 299, oldPrice: 499, icon: "🏠", group: "AC & Home Appliance Electricals" },
-    { title: "Fridge / Washing Machine Fault", cat: "AC & Geyser", time: "60 mins", price: 299, oldPrice: 549, icon: "🧺", group: "AC & Home Appliance Electricals" },
+<!-- Toast -->
+<div class="toast-wrap" id="toastWrap"></div>
 
-    // 6. Meter, Panel & Commercial
-    { title: "Electric Meter Install/Repair", cat: "Commercial", time: "50 mins", price: 399, oldPrice: 699, icon: "📟", group: "Meter, Panel & Commercial" },
-    { title: "DB / Distribution Board", cat: "Commercial", time: "60 mins", price: 599, oldPrice: 999, icon: "🗄️", group: "Meter, Panel & Commercial" },
-    { title: "Shop / 3-Phase Wiring", cat: "Commercial", time: "90 mins", price: 1499, oldPrice: 2499, icon: "🏪", group: "Meter, Panel & Commercial" },
-    { title: "CCTV Power Supply Wiring", cat: "Commercial", time: "40 mins", price: 299, oldPrice: 549, icon: "📹", group: "Meter, Panel & Commercial" },
-    { title: "UPS / Generator Wiring", cat: "Commercial", time: "60 mins", price: 499, oldPrice: 899, icon: "🔋", group: "Meter, Panel & Commercial" },
-
-    // 7. Emergency Services
-    { title: "24x7 Emergency Electrician", cat: "Emergency", time: "15 mins", price: 199, oldPrice: 399, icon: "🚨", group: "Emergency Services (Noida)" },
-    { title: "Power Outage / Load Check", cat: "Emergency", time: "30 mins", price: 199, oldPrice: 349, icon: "🔦", group: "Emergency Services (Noida)" },
-    { title: "Electrical Safety Inspection", cat: "Emergency", time: "45 mins", price: 299, oldPrice: 499, icon: "🛡️", group: "Emergency Services (Noida)" },
-    { title: "Main Line / Transformer Fault", cat: "Emergency", time: "60 mins", price: 399, oldPrice: 699, icon: "⚡", group: "Emergency Services (Noida)" }
-  ];
-
-  let activeCat = "All";
-  let searchQuery = "";
-  let selectedService = null;
-
-  // Render Tabs
-  function renderTabs() {
-    const tabsEl = document.getElementById("categoryTabs");
-    tabsEl.innerHTML = CATEGORIES.map(cat => 
-      `<button class="tab ${cat === activeCat ? 'active' : ''}" onclick="setCategory('${cat}')">${cat}</button>`
-    ).join("");
-  }
-
-  function setCategory(cat) {
-    activeCat = cat;
-    renderTabs();
-    renderServices();
-  }
-
-  // Render Services Grouped
-  function renderServices() {
-    const container = document.getElementById("servicesContainer");
-    const noResult = document.getElementById("noResult");
-
-    const filtered = SERVICES.filter(s => {
-      const matchCat = activeCat === "All" || s.cat === activeCat;
-      const q = searchQuery.trim().toLowerCase();
-      const matchSearch = !q || s.title.toLowerCase().includes(q) || s.group.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q);
-      return matchCat && matchSearch;
-    });
-
-    if (filtered.length === 0) {
-      container.innerHTML = "";
-      noResult.style.display = "block";
-      return;
-    }
-    noResult.style.display = "none";
-
-    // Group by 'group'
-    const groups = {};
-    filtered.forEach(s => {
-      if (!groups[s.group]) groups[s.group] = [];
-      groups[s.group].push(s);
-    });
-
-    container.innerHTML = Object.keys(groups).map(groupName => {
-      const cards = groups[groupName].map(s => {
-        const discount = Math.round(((s.oldPrice - s.price) / s.oldPrice) * 100);
-        return `
-          <div class="card" onclick="openBookingModal('${s.title.replace(/'/g, "\\'")}', '${s.time}', ${s.price}, ${s.oldPrice})">
-            <div class="card-img-box">
-              <span class="deal-badge">${discount}% OFF</span>
-              <span class="icon">${s.icon}</span>
-              <span class="time-badge">${s.time}</span>
-            </div>
-            <div class="card-name">${s.title}</div>
-            <div class="card-price">₹${s.price} <del>₹${s.oldPrice}</del></div>
-          </div>
-        `;
-      }).join("");
-
-      return `
-        <div class="category-block">
-          <div class="category-title">${groupName}</div>
-          <div class="grid">
+<script src="script.js"></script>
+</body>
+</html>
